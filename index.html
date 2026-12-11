@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Quantum Lattice Benchmark: ML-KEM and ML-DSA for postfiatd</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.25rem; margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; }
+  th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+  th { background: #f0f0f0; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { background: #f4f4f4; padding: 0 .25rem; border-radius: 3px; }
+  .sev-high { color: #a00; font-weight: bold; } .sev-med { color: #964; font-weight: bold; } .sev-low { color: #555; font-weight: bold; }
+  footer { margin-top: 3rem; font-size: .85rem; color: #666; }
+</style>
+</head>
+<body>
+<h1>Post-Quantum Lattice Benchmark: ML-KEM and ML-DSA for postfiatd</h1>
+<p>Fixed-iteration benchmarks, NIST-style implementation KAT/hash checks
+and cross-implementation comparison (not ACVP/CAVP, not certification),
+constant-time spot checks and failure-handling batteries for ML-KEM (FIPS 203) and ML-DSA
+(FIPS 204), using the pq-crystals reference implementations and liboqs 0.16.0,
+translated into file:line-specific integration guidance for postfiatd
+(transport, amendment and validator paths).</p>
+<p>Measured 2026-12-11 on AMD EPYC 9D25, Ubuntu 24.04, gcc 13.3
+(<code>-O3</code>). Full report: <a href="benchmark-report.md">benchmark-report.md</a>.
+Reproduce: <code>sh scripts/run_all.sh --verify-digests</code> — see
+<a href="fresh-clone-repro.md">fresh-clone-repro.md</a>.</p>
+
+<h2>Median timings (µs)</h2>
+<table>
+<tr><th>Operation</th><th>ML-KEM-512</th><th>ML-KEM-768</th><th>ML-KEM-1024</th></tr>
+<tr><td>keypair (ref / liboqs)</td><td class="num">54.4 / 9.6</td><td class="num">90.1 / 15.1</td><td class="num">140.3 / 19.6</td></tr>
+<tr><td>encaps (ref / liboqs)</td><td class="num">61.2 / 11.2</td><td class="num">97.6 / 15.8</td><td class="num">138.4 / 20.8</td></tr>
+<tr><td>decaps (ref / liboqs)</td><td class="num">81.2 / 12.4</td><td class="num">124.8 / 18.6</td><td class="num">173.4 / 24.9</td></tr>
+<tr><td>pk / sk / ct (bytes)</td><td class="num">800 / 1632 / 768</td><td class="num">1184 / 2400 / 1088</td><td class="num">1568 / 3168 / 1568</td></tr>
+</table>
+<table>
+<tr><th>Operation</th><th>ML-DSA-44</th><th>ML-DSA-65</th><th>ML-DSA-87</th></tr>
+<tr><td>keypair (ref / liboqs)</td><td class="num">124.9 / 28.0</td><td class="num">235.5 / 47.2</td><td class="num">348.5 / 69.0</td></tr>
+<tr><td>sign (ref / liboqs)</td><td class="num">453.4 / 78.3</td><td class="num">778.3 / 115.2</td><td class="num">1061.2 / 140.0</td></tr>
+<tr><td>verify (ref / liboqs)</td><td class="num">134.6 / 29.4</td><td class="num">216.9 / 47.3</td><td class="num">356.9 / 68.6</td></tr>
+<tr><td>pk / sk / sig (bytes)</td><td class="num">1312 / 2560 / 2420</td><td class="num">1952 / 4032 / 3309</td><td class="num">2592 / 4896 / 4627</td></tr>
+</table>
+<p>Hybrids (liboqs + OpenSSL): ML-KEM-768+X25519 encaps 128.0 µs median,
+decaps 82.4 µs median (full combined secret compared for all 500
+iterations, round trip OK); ML-DSA-65+Ed25519 verify 182.7 µs median;
+combined signature 3,373 B. Standalone X25519 timing
+(<code>scripts/outputs/x25519_timing.log</code>): keypair-generation
+median 53.470 µs, derive median 56.615 µs.</p>
+
+<h2>Verification</h2>
+<ul>
+<li>NIST-style implementation KATs: all six parameter sets, 18 checks (single-count and
+all-count hashes) match liboqs <code>kats.json</code>; reference KAT
+generators agree byte-for-byte. This is an implementation KAT/hash
+check plus cross-implementation comparison, not a run against
+independently sourced official NIST ACVP/CAVP validation vectors and
+not certification. Full hashes in
+<code>scripts/outputs/kat_check.log</code> (sha256
+<code>07ed74cef643ab62b42cd3f7c3e30d9f06a5e5da9dff3334c8f6f3098668df26</code>).</li>
+<li>Failure batteries: ML-KEM-768 31/31 PASS (implicit rejection
+confirmed; malformed inputs rejected; length checks tested — the FIPS
+203 §7.2 modulus check and §7.3 hash check are specified but not
+implemented or tested here), ML-DSA-65 23/23 PASS (malformed inputs
+rejected; 256-byte context refused), hybrid edge cases 23/23 PASS
+(corrupted/tampered/omitted components detected; fallback refused).
+Deterministic-log hashes: <code>failure_battery_kem.log</code>
+<code>67501128c72d69ab2582403db515c1323d38dbff95000ebe1a496860dca0e7cf</code>,
+<code>failure_battery_sig.log</code>
+<code>2b1952cf068b116726bfed69a07cff5d3f75203100990f2cf484a9c36b354fd2</code>,
+<code>failure_battery_hybrid.log</code>
+<code>f48d9de11acfab29272e1871d90c4f66b54b7fcf431ef13b1dc3448ee5ff90af</code>.</li>
+<li>Constant-time spot checks: median ratios 1.0004 (decaps, n=20,000/arm)
+and 0.9998 (verify, n=10,000/arm) — coarse check only, not a proof;
+reference implementation only, and the signature check covers
+verification (a public-input operation), not secret-key signing timing.</li>
+<li>Deterministic logs digest-verified against the checked-in
+<code>scripts/outputs/SHA256SUMS</code> manifest (fixed-manifest
+verification; a tampered log fails verification — negative test in
+<code>run_all.sh --verify-digests</code>); two consecutive runs produced
+byte-identical <code>SHA256SUMS</code> (transcripts
+<code>scripts/outputs/run_all_run1.log</code>,
+<code>scripts/outputs/run_all_run2.log</code>,
+<code>scripts/outputs/two-run-comparison.txt</code>).</li>
+</ul>
+
+<h2>Findings register (summary)</h2>
+<table>
+<tr><th>ID</th><th>Severity</th><th>Finding</th></tr>
+<tr><td>F-1</td><td class="sev-high">HIGH</td><td>Size pressure: validation crypto payload ≤105 B → 5,261 B with ML-DSA-65 (50x).</td></tr>
+<tr><td>F-2</td><td class="sev-high">HIGH</td><td>Hybrid downgrade: in the game-based model a transcript-blind combiner is downgraded with certainty; bind the transcript, fail closed.</td></tr>
+<tr><td>F-3</td><td class="sev-med">MEDIUM</td><td>Timing/cache side channels: same code family as KyberSlash (CVE-2024-14041, Bouncy Castle Java scope); use liboqs ≥ 0.16.0 for integration/prototyping — upstream advises against production use — never the reference code (kyber is expressly unmaintained; dilithium carries no maintenance statement).</td></tr>
+<tr><td>F-4</td><td class="sev-med">MEDIUM</td><td>Decapsulation-failure oracles: never log, count, retry on, or branch on a decapsulation outcome; treat a key-confirmation mismatch as a security event.</td></tr>
+<tr><td>F-5</td><td class="sev-med">MEDIUM</td><td>Unauthenticated encapsulation keys: the KEM API accepts a correctly sized all-zero public key (it passes the FIPS 203 §7.2 modulus check); bind keys to manifests / validator list.</td></tr>
+<tr><td>F-6</td><td class="sev-low">LOW</td><td>Context-string ceiling: ML-DSA refuses contexts over 255 bytes.</td></tr>
+<tr><td>F-7</td><td class="sev-low">LOW</td><td>Signing latency variance: ML-DSA-65 sign p95 is ~3x its median; budget p95.</td></tr>
+</table>
+
+<h2>Documents</h2>
+<ul>
+<li><a href="benchmark-report.md">benchmark-report.md</a> — full results, call-site map, findings, external-case comparison.</li>
+<li><a href="integration-decision-record.md">integration-decision-record.md</a> — scope, deployment assumptions, logging limits, retry/rollback.</li>
+<li><a href="claim-evidence-index.md">claim-evidence-index.md</a> — every claim mapped to script + output or primary source.</li>
+<li><a href="fresh-clone-repro.md">fresh-clone-repro.md</a> — exact reproduction steps with full hashes.</li>
+</ul>
+
+<footer>
+Pinned sources: postfiatd <code>0085a1ff885d6a446369cf73a4430f75af22be55</code>;
+FIPS 203 / FIPS 204 (NIST CSRC); pq-crystals/kyber
+<code>3edd5af5991927164edd4aacebfcbee00b8064e7</code>; pq-crystals/dilithium
+<code>d35ba3fe5449bee3e6d43e1f296c3ca818bd36be</code>; liboqs 0.16.0
+<code>5a1a854b0dc9f2141bdc771c555ee60c37950183</code>. All keys in this
+repository are disposable test keys. Their randomness is NOT all
+fixed-seed: the KAT generators, failure batteries and the signature spot
+check use fixed, public coins or a fixed-seed test DRBG, while the
+reference KEM and signature benchmarks draw their keys from OS
+randomness (<code>/dev/urandom</code>) and the liboqs benchmarks from
+the library's system RNG.
+</footer>
+</body>
+</html>

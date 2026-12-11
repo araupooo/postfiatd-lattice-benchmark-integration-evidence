@@ -1,0 +1,6 @@
+# Lattice benchmark: ML-KEM and ML-DSA for postfiatd
+# Build artifacts - recreated by `make vendor` / `make all`. Not committed.
+scripts/vendor/
+scripts/bin/
+scripts/kat-work/
+*.o
