@@ -49,7 +49,7 @@ git -C postfiatd-0085a1f rev-parse HEAD
 
 ## 3. Commands
 
-The published repository is https://github.com/araupooo/postfiatd-lattice-benchmark-integration-evidence — clone it into `lattice-benchmark` and check out the immutable pack commit `17aad2b5c8611e3c36347cfc229e598fd9bde018` (the commit containing the complete evidence set). Then:
+The published repository is https://github.com/araupooo/postfiatd-lattice-benchmark-integration-evidence — clone it into `lattice-benchmark` and check out the immutable pack commit `6c6703a09cdea58b6d9a4a9aebb99b391b0f78b6` (the commit containing the complete evidence set). Then:
 
 ```
 cd lattice-benchmark
