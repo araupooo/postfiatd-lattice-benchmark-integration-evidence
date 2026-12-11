@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  assess:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake libssl-dev python3
+          cc --version | head -n 1
+          cmake --version | head -n 1
+      - name: Run the suite (benchmarks, KATs, failure batteries, spot checks)
+        run: |
+          set -o pipefail
+          cd scripts
+          # --verify-digests: the four deterministic logs (kat_check,
+          # failure_battery_kem, failure_battery_sig,
+          # failure_battery_hybrid) must match the checked-in expected
+          # manifest in outputs/SHA256SUMS. The manifest is fixed:
+          # run_all.sh compares fresh output against it and never
+          # regenerates it during verification (regeneration needs an
+          # explicit --update-digests). A negative test proves a
+          # tampered deterministic log fails verification. Timing logs
+          # are checked structurally only (timing values are
+          # machine-specific and are never compared byte-for-byte).
+          # The Makefile clones the pinned sources into scripts/vendor/
+          # (kyber, dilithium at pinned commits; liboqs shallow at tag
+          # 0.16.0) and verifies each checkout hash before building.
+          sh run_all.sh --verify-digests 2>&1 | tee outputs/run_all.log
+      - name: Upload unedited logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-logs
+          path: scripts/outputs/
+          if-no-files-found: error
+
+  pages:
+    needs: assess
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
