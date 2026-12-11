@@ -1,0 +1,60 @@
+implementation: liboqs 0.16.0
+commit: 5a1a854b0dc9f2141bdc771c555ee60c37950183
+iterations: kem=1000 sig_keypair=500 sig_sign=500 sig_verify=1000 hybrid=500 message_len=64
+parameter_set: ML-KEM-512
+sizes_bytes: public_key=800 secret_key=1632 ciphertext=768 shared_secret=32
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                        1000        9.504       10.105        9.634       10.265       90.796
+encaps                         1000       11.056       11.844       11.247       11.337      150.596
+decaps                         1000       12.358       12.689       12.438       12.489       25.989
+parameter_set: ML-KEM-768
+sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088 shared_secret=32
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                        1000       14.932       15.478       15.113       15.743       54.291
+encaps                         1000       15.704       16.270       15.814       15.914      108.884
+decaps                         1000       18.468       19.046       18.578       18.658       84.237
+parameter_set: ML-KEM-1024
+sizes_bytes: public_key=1568 secret_key=3168 ciphertext=1568 shared_secret=32
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                        1000       19.359       20.151       19.579       20.891       82.474
+encaps                         1000       20.611       21.233       20.761       20.902       62.483
+decaps                         1000       24.807       25.519       24.927       31.848       65.017
+parameter_set: ML-DSA-44
+sizes_bytes: public_key=1312 secret_key=2560 signature=2420
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500       26.981       28.721       27.962       36.335       82.223
+sign                            500       43.465       96.430       78.292      202.864      504.738
+verify                         1000       29.244       30.080       29.374       37.827       74.361
+parameter_set: ML-DSA-65
+sizes_bytes: public_key=1952 secret_key=4032 signature=3309
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500       46.520       48.590       47.200       56.655      101.212
+sign                            500       63.785      146.214      115.178      324.176      606.461
+verify                         1000       47.070       48.719       47.321       56.745      207.431
+parameter_set: ML-DSA-87
+sizes_bytes: public_key=2592 secret_key=4896 signature=4627
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500       67.992       70.559       68.984       78.598      125.228
+sign                            500       91.367      169.306      140.000      348.373      711.137
+verify                         1000       68.373       70.284       68.643       78.357      129.534
+parameter_set: hybrid ML-KEM-768 + X25519 (concat combiner, SHA-256)
+sizes_bytes: pq_public_key=1184 pq_ciphertext=1088 x25519_public_key=32 x25519_shared_secret=32 combined_shared_secret=32
+round_trip: OK (combined secrets match, 500/500 iterations)
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+hybrid-keypair                  500       72.549       75.387       73.420       84.096      157.427
+hybrid-encaps                   500      127.251      136.237      128.032      154.582      603.035
+hybrid-decaps                   500       81.853       86.341       82.409       93.981      801.913
+parameter_set: hybrid ML-DSA-65 + Ed25519 (concatenated signatures, both must verify)
+sizes_bytes: pq_public_key=1952 pq_signature=3309 ed25519_public_key=32 ed25519_signature=64 combined_signature=3373
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+hybrid-keypair                  500      101.212      104.509      101.903      112.519      162.003
+hybrid-sign                     500      116.625      196.294      170.375      350.035      707.421
+hybrid-verify                  1000      181.772      188.968      182.734      204.397      445.909
+status: PASS

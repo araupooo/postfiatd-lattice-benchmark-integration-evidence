@@ -1,0 +1,104 @@
+Two consecutive full runs: digest comparison
+==============================================
+
+Command (both runs): sh scripts/run_all.sh --verify-digests
+Run 1 transcript: scripts/outputs/run_all_run1.log
+  (run_id 20261211T174641Z-21694, started 2026-12-11T17:46:41Z)
+Run 2 transcript: scripts/outputs/run_all_run2.log
+  (run_id 20261211T174720Z-22779, started 2026-12-11T17:47:20Z)
+Build path for both runs: a neutral technical-only copy of the pack
+(no task identifier in any path; see run_all.sh run-identity note).
+The transcripts differ in run_id, start timestamp, and parallel
+build ordering, so the two runs are distinguishable as separate
+executions even though their deterministic sections agree.
+
+Deterministic-log verification section, run 1:
+run_all: verifying deterministic digests against checked-in SHA256SUMS
+kat_check.log: OK
+failure_battery_kem.log: OK
+failure_battery_sig.log: OK
+failure_battery_hybrid.log: OK
+run_all: digests OK
+run_all: structural checks
+
+Deterministic-log verification section, run 2:
+run_all: verifying deterministic digests against checked-in SHA256SUMS
+kat_check.log: OK
+failure_battery_kem.log: OK
+failure_battery_sig.log: OK
+failure_battery_hybrid.log: OK
+run_all: digests OK
+run_all: structural checks
+
+SHA256SUMS manifest (checked-in, identical for both runs):
+07ed74cef643ab62b42cd3f7c3e30d9f06a5e5da9dff3334c8f6f3098668df26  kat_check.log
+67501128c72d69ab2582403db515c1323d38dbff95000ebe1a496860dca0e7cf  failure_battery_kem.log
+2b1952cf068b116726bfed69a07cff5d3f75203100990f2cf484a9c36b354fd2  failure_battery_sig.log
+f48d9de11acfab29272e1871d90c4f66b54b7fcf431ef13b1dc3448ee5ff90af  failure_battery_hybrid.log
+
+Per-run deterministic hashes (sha256sum of the fresh logs after each
+run; both runs equal the manifest above):
+  run 1 and run 2: kat_check.log
+    07ed74cef643ab62b42cd3f7c3e30d9f06a5e5da9dff3334c8f6f3098668df26
+  run 1 and run 2: failure_battery_kem.log
+    67501128c72d69ab2582403db515c1323d38dbff95000ebe1a496860dca0e7cf
+  run 1 and run 2: failure_battery_sig.log
+    2b1952cf068b116726bfed69a07cff5d3f75203100990f2cf484a9c36b354fd2
+  run 1 and run 2: failure_battery_hybrid.log
+    f48d9de11acfab29272e1871d90c4f66b54b7fcf431ef13b1dc3448ee5ff90af
+
+Timing logs (values vary per run; protected by the immutable
+publication commit, not by self-hashing — see claim-evidence-index.md):
+  run 1 spot checks: median ratios 1.0018 (ML-KEM-768 decaps) and
+    0.9930 (ML-DSA-65 verify) — both PASS.
+  run 2 spot checks: median ratios 1.0006 (ML-KEM-768 decaps) and
+    0.9935 (ML-DSA-65 verify) — both PASS.
+  Shipped spot-check logs are the original reference run's
+    (ratios 1.0004 / 0.9998); the two neutral-path runs above used the
+    revised interleaved/counterbalanced sampling (see
+    scripts/ct_spotcheck_kem.c) and passed with the ratios above.
+    Revised-sampling per-batch logs are now also shipped separately,
+    with all ten batch rows each, from standalone runs of the same
+    rebuilt binaries (2026-12-12 WIB, fix round 3):
+      scripts/outputs/ct_spotcheck_kem_batches.log
+        standalone run_id 20261211T173802Z-14087, median ratio 1.0002,
+        sha256 145e6c8ffad5fc8270fb422dd2c010e5490b08017ec39beeffb3e57a1b2cb80a
+      scripts/outputs/ct_spotcheck_sig_batches.log
+        standalone run_id 20261211T173808Z-14087, median ratio 0.9993,
+        sha256 ed4058e4cdd73ad933bcf58252b6c5d69d56fe42adec479f832a0a4d8c1342b2
+    The historical ct_spotcheck_*.log files are kept unchanged with
+    their original-run provenance; the batch logs are the
+    revised-sampling evidence, not a silent replacement.
+  Shipped benchmark logs are likewise the original reference run's
+    (the values in benchmark-report.md §2); the neutral-path runs'
+    timing values differed run to run, as expected on a shared
+    machine — e.g. one earlier neutral-path run showed transiently
+    inflated reference ML-KEM medians (ML-KEM-768 decaps median
+    165.744 µs vs 124.838 µs shipped) that had cleared by that run's
+    own spot-check phase (per-batch medians ~125.6 µs, stable across
+    all 10 batches). Timing values are therefore reported only from
+    the shipped reference run, never averaged across runs.
+  Shipped standalone X25519 timing (scripts/outputs/x25519_timing.log,
+    re-run standalone 2026-12-12 WIB, run_id 20261211T173813Z-14087, with
+    the updated two-direction setup check — both derives compared,
+    32/32 bytes):
+    x25519-keygen median 53.470 µs, x25519-derive median 56.615 µs
+    (500 iterations each). Cross-run range observed over four
+    standalone runs with the updated binary, all four logs shipped
+    (x25519_timing.log, x25519_timing_run2.log 20261211T175903Z,
+    x25519_timing_run3.log and x25519_timing_run4.log, both
+    20261211T175904Z): keygen median 53.290–53.620 µs, derive median
+    56.595–57.586 µs. Per-run medians (keygen/derive µs): shipped log
+    53.470/56.615, run2 53.620/57.586, run3 53.290/56.625, run4
+    53.540/56.595. (The earlier
+    53.640 / 56.835 µs figures in the previous edition were from the
+    run-2 neutral-path execution with the old one-direction setup
+    diagnostic; they are superseded by the re-run above.)
+    sha256 c597b53d2f2c98c5c0dc9e2e79048b1fef797054d514a09c8facb05ae7a2a111
+
+Diff of the two verification sections (empty = identical):
+(no differences)
+
+Negative digest test: passed in both runs (see transcripts: "run_all: negative digest test OK (tampered log rejected)").
+
+Conclusion: both runs produced byte-identical deterministic logs; SHA256SUMS unchanged.

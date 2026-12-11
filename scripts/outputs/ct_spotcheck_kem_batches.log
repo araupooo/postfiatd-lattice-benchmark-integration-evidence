@@ -1,0 +1,26 @@
+implementation: pq-crystals/kyber reference (KYBER_K=3)
+parameter_set: ML-KEM-768
+commit: 3edd5af5991927164edd4aacebfcbee00b8064e7
+iterations_per_arm: 20000
+warmup_iterations_per_arm: 1000 (untimed, discarded)
+sampling: interleaved counterbalanced batches (batches=10, batch_size=2000; even batches A-then-B, odd batches B-then-A)
+scope: COARSE spot check only - median/mean comparison, not a constant-time proof
+setup: round-trip OK
+batch 0: median_A_us=125.378 median_B_us=125.378
+batch 1: median_A_us=126.689 median_B_us=126.710
+batch 2: median_A_us=125.728 median_B_us=125.749
+batch 3: median_A_us=125.458 median_B_us=125.207
+batch 4: median_A_us=125.788 median_B_us=125.237
+batch 5: median_A_us=125.088 median_B_us=125.067
+batch 6: median_A_us=125.038 median_B_us=125.227
+batch 7: median_A_us=125.057 median_B_us=125.257
+batch 8: median_A_us=125.148 median_B_us=125.268
+batch 9: median_A_us=125.228 median_B_us=125.298
+arm A (valid ciphertext, same ct 20000 times):
+  median_us=125.308 mean_us=133.091 min_us=124.186 max_us=681.701
+arm B (random ciphertext bytes, implicit rejection):
+  median_us=125.338 mean_us=132.803 min_us=124.257 max_us=2198.986
+median_ratio_B_over_A=1.0002
+mean_ratio_B_over_A=0.9978
+verdict: NO timing difference detected at this resolution (median ratio within +/-5%). Spot check only.
+status: PASS

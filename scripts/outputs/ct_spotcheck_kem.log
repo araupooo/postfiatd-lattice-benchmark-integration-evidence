@@ -1,0 +1,14 @@
+implementation: pq-crystals/kyber reference (KYBER_K=3)
+parameter_set: ML-KEM-768
+commit: 3edd5af5991927164edd4aacebfcbee00b8064e7
+iterations_per_arm: 20000
+scope: COARSE spot check only - median/mean comparison, not a constant-time proof
+setup: round-trip OK
+arm A (valid ciphertext, same ct 20000 times):
+  median_us=124.917 mean_us=131.191 min_us=123.776 max_us=1371.879
+arm B (random ciphertext bytes, implicit rejection):
+  median_us=124.968 mean_us=134.311 min_us=123.856 max_us=19875.387
+median_ratio_B_over_A=1.0004
+mean_ratio_B_over_A=1.0238
+verdict: NO timing difference detected at this resolution (median ratio within +/-5%). Spot check only.
+status: PASS

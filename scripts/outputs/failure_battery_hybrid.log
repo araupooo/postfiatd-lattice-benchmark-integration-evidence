@@ -1,0 +1,36 @@
+implementation: pq-crystals/kyber + dilithium reference (KYBER_K=3, DILITHIUM_MODE=3) + OpenSSL X25519/Ed25519
+parameter_set: hybrid ML-KEM-768 + X25519, hybrid ML-DSA-65 + Ed25519
+commit: kyber 3edd5af5991927164edd4aacebfcbee00b8064e7, dilithium d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+determinism: keypair_derand coins 0x00..0x3f, enc_derand coins 0x00..0x1f; det_randombytes.c fixed-seed DRBG; X25519/Ed25519 raw keys from fixed seeds (test-only)
+sha256(combined_shared_secret) = 6d4900c4a1e9b8ca68800f3a7ecf3b7052901b6433458ee4fd7a7dd9a61b1593
+sha256(mlkem_shared_secret) = 0118707cb4fee1ea9004263262448f62d25696336983f298091637c25f1a12dd
+sha256(x25519_shared_secret) = d67ab2522ca6f86aa230d573ef1dcfef40d23e0b6f63b679c6993784e533766d
+sha256(ciphertext) = 39826fe40dc54a3fef68b7c228ed8fb22931012b6fa3bd3e7f204d54db0ac1e1
+sha256(ephemeral_public_key) = 67ca2ffd6fe9efab3d76e37c34990a5a33edc52062f0ecbd0938acc91af7a425
+PASS: hybrid KEM round-trip: combined secrets match
+PASS: corrupted ciphertext: decaps rc==0 (implicit rejection)
+PASS: corrupted ciphertext: combined secret differs (detected)
+PASS: tampered ephemeral public key: import succeeds
+PASS: tampered ephemeral public key: combined secret differs (detected)
+PASS: wrong ML-KEM decapsulation key: decaps rc==0 (implicit rejection)
+PASS: wrong ML-KEM decapsulation key: combined secret differs (detected)
+PASS: wrong X25519 recipient key: combined secret differs (detected)
+PASS: omitted classical component: combiner refuses (rc!=0)
+PASS: omitted PQ component: combiner refuses (rc!=0)
+PASS: classical-only fallback: X25519 secret != combined secret
+PASS: classical-only fallback: combiner refuses single component
+PASS: PQ-only fallback: ML-KEM secret != combined secret
+PASS: PQ-only fallback: combiner refuses single component
+PASS: all-zero ephemeral public key: import succeeds
+PASS: all-zero ephemeral public key: combined secret differs or derive fails (detected)
+PASS: all-zero ciphertext: decaps rc==0 (implicit rejection)
+PASS: all-zero ciphertext: combined secret differs (detected)
+sha256(mldsa_signature) = 5b908260163641bcc3131f32a0f78b346a9250ce01c51c322637c995bf2904d0
+sha256(ed25519_signature) = da6b8267d989918f6ee1bb63c64e7281a35451ddb8b7959cdb6b0ab301928ef6
+PASS: hybrid signature round-trip: both components verify
+PASS: wrong Ed25519 key: hybrid signature fails to verify
+PASS: flipped ML-DSA signature byte: hybrid signature fails
+PASS: flipped Ed25519 signature byte: hybrid signature fails
+PASS: 'either verifies' policy rejected: valid ML-DSA + invalid Ed25519 must NOT verify
+summary: 23 PASS, 0 FAIL
+status: PASS

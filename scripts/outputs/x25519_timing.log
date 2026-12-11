@@ -1,0 +1,9 @@
+implementation: OpenSSL EVP X25519 (same calls as the hybrid benchmark in bench_liboqs.c)
+openssl: OpenSSL 3.0.13 30 Jan 2024
+iterations: keygen=500 derive=500
+sizes_bytes: public_key=32 secret=32
+setup: round-trip OK (both derives agree, 32/32 bytes)
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+x25519-keygen                   500       52.849       58.951       53.470       73.380      443.205
+x25519-derive                   500       56.114       66.122       56.615      103.655      416.194
+status: PASS

@@ -1,0 +1,65 @@
+kat_check: NIST known-answer tests
+liboqs: vendor/liboqs @ 0.16.0 (5a1a854b0dc9f2141bdc771c555ee60c37950183)
+kyber ref: vendor/kyber @ 3edd5af5991927164edd4aacebfcbee00b8064e7
+dilithium ref: vendor/dilithium @ d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+--- KEM ML-KEM-512 ---
+liboqs kat_kem ML-KEM-512 (single) sha256 = c70041a761e01cd6426fa60e9fd6a4412c2be817386c8d0f3334898082512782
+liboqs kat_kem ML-KEM-512 (--all)  sha256 = 74b470e797cbdbd589a31d387d36c72aad5033446ab5159bf4014c24652b1173
+kats.json ML-KEM-512 single expected = c70041a761e01cd6426fa60e9fd6a4412c2be817386c8d0f3334898082512782
+kats.json ML-KEM-512 all    expected = 74b470e797cbdbd589a31d387d36c72aad5033446ab5159bf4014c24652b1173
+PASS: liboqs ML-KEM-512 single KAT hash matches kats.json
+PASS: liboqs ML-KEM-512 --all KAT hash matches kats.json
+pq-crystals PQCgenKAT_kem512 produced PQCkemKAT_1632.rsp
+pq-crystals PQCkemKAT_1632.rsp sha256 = a30184edee53b3b009356e1e31d7f9e93ce82550e3c622d7192e387b0cc84f2e
+PASS: pq-crystals ML-KEM-512 count=0 block byte-identical to liboqs single KAT
+--- KEM ML-KEM-768 ---
+liboqs kat_kem ML-KEM-768 (single) sha256 = 5352539586b6c3df58be6158a6250aeff402bd73060b0a3de68850ac074c17c3
+liboqs kat_kem ML-KEM-768 (--all)  sha256 = e5d6911117c708d8342702db222f66bef5ac5b0314fb8bc36eb22a536c9b34fb
+kats.json ML-KEM-768 single expected = 5352539586b6c3df58be6158a6250aeff402bd73060b0a3de68850ac074c17c3
+kats.json ML-KEM-768 all    expected = e5d6911117c708d8342702db222f66bef5ac5b0314fb8bc36eb22a536c9b34fb
+PASS: liboqs ML-KEM-768 single KAT hash matches kats.json
+PASS: liboqs ML-KEM-768 --all KAT hash matches kats.json
+pq-crystals PQCgenKAT_kem768 produced PQCkemKAT_2400.rsp
+pq-crystals PQCkemKAT_2400.rsp sha256 = 729367b590637f4a93c68d5e4a4d2e2b4454842a52c9eec503e3a0d24cb66471
+PASS: pq-crystals ML-KEM-768 count=0 block byte-identical to liboqs single KAT
+--- KEM ML-KEM-1024 ---
+liboqs kat_kem ML-KEM-1024 (single) sha256 = f580d851e5fb27e6876e5e203fa18be4cdbfd49e05d48fec3d3992c8f43a13e6
+liboqs kat_kem ML-KEM-1024 (--all)  sha256 = 81d1ae0468f62154885b6f2a293c0eb48f9339645357a88bbbc186c57ab0ace0
+kats.json ML-KEM-1024 single expected = f580d851e5fb27e6876e5e203fa18be4cdbfd49e05d48fec3d3992c8f43a13e6
+kats.json ML-KEM-1024 all    expected = 81d1ae0468f62154885b6f2a293c0eb48f9339645357a88bbbc186c57ab0ace0
+PASS: liboqs ML-KEM-1024 single KAT hash matches kats.json
+PASS: liboqs ML-KEM-1024 --all KAT hash matches kats.json
+pq-crystals PQCgenKAT_kem1024 produced PQCkemKAT_3168.rsp
+pq-crystals PQCkemKAT_3168.rsp sha256 = 3fba7327d0320cb6134badf2a1bcb963a5b3c0026c7dece8f00d6a6155e47b33
+PASS: pq-crystals ML-KEM-1024 count=0 block byte-identical to liboqs single KAT
+--- SIG ML-DSA-44 ---
+liboqs kat_sig ML-DSA-44 (single) sha256 = 9a196e7fb32fbc93757dc2d8dc1924460eab66303c0c08aeb8b798fb8d8f8cf3
+liboqs kat_sig ML-DSA-44 (--all)  sha256 = 54322d25c05b96941aec73eb3ee27a975d38a34bfb53ef4cb9fd4a8e9cab554c
+kats.json ML-DSA-44 single expected = 9a196e7fb32fbc93757dc2d8dc1924460eab66303c0c08aeb8b798fb8d8f8cf3
+kats.json ML-DSA-44 all    expected = 54322d25c05b96941aec73eb3ee27a975d38a34bfb53ef4cb9fd4a8e9cab554c
+PASS: liboqs ML-DSA-44 single KAT hash matches kats.json
+PASS: liboqs ML-DSA-44 --all KAT hash matches kats.json
+pq-crystals PQCgenKAT_sign2 produced PQCsignKAT_Dilithium2.rsp
+pq-crystals PQCsignKAT_Dilithium2.rsp sha256 = 1d29c3b4ec68e3455f87f49b3386a2a6fc5e167c76e476c4770317ffbb97d242
+PASS: pq-crystals ML-DSA-44 count=0 block byte-identical to liboqs single KAT
+--- SIG ML-DSA-65 ---
+liboqs kat_sig ML-DSA-65 (single) sha256 = 7cb96242eac9907a55b5c84c202f0ebd552419c50b2e986dc2e28f07ecebf072
+liboqs kat_sig ML-DSA-65 (--all)  sha256 = 47e1ca6d4a45e9853e381954cf97206eca22993deade3cade45bd9d9457c93f9
+kats.json ML-DSA-65 single expected = 7cb96242eac9907a55b5c84c202f0ebd552419c50b2e986dc2e28f07ecebf072
+kats.json ML-DSA-65 all    expected = 47e1ca6d4a45e9853e381954cf97206eca22993deade3cade45bd9d9457c93f9
+PASS: liboqs ML-DSA-65 single KAT hash matches kats.json
+PASS: liboqs ML-DSA-65 --all KAT hash matches kats.json
+pq-crystals PQCgenKAT_sign3 produced PQCsignKAT_Dilithium3.rsp
+pq-crystals PQCsignKAT_Dilithium3.rsp sha256 = 3c9427c9939788031cbaf2cdfa3e49c1e69ead5584516ad513567a4880fa64b6
+PASS: pq-crystals ML-DSA-65 count=0 block byte-identical to liboqs single KAT
+--- SIG ML-DSA-87 ---
+liboqs kat_sig ML-DSA-87 (single) sha256 = 4537905d2aabcf302fab2f242baed293459ecda7c230e6a67063b02c7e2840ed
+liboqs kat_sig ML-DSA-87 (--all)  sha256 = 12382114979d5b64436aebfe6db02d61c07859429233105e936752cb77cc585a
+kats.json ML-DSA-87 single expected = 4537905d2aabcf302fab2f242baed293459ecda7c230e6a67063b02c7e2840ed
+kats.json ML-DSA-87 all    expected = 12382114979d5b64436aebfe6db02d61c07859429233105e936752cb77cc585a
+PASS: liboqs ML-DSA-87 single KAT hash matches kats.json
+PASS: liboqs ML-DSA-87 --all KAT hash matches kats.json
+pq-crystals PQCgenKAT_sign5 produced PQCsignKAT_Dilithium5.rsp
+pq-crystals PQCsignKAT_Dilithium5.rsp sha256 = 8f35a98d3672e89fe8b4d461ff62a145edfe972e515a9bccec248b7899b718ec
+PASS: pq-crystals ML-DSA-87 count=0 block byte-identical to liboqs single KAT
+kat_check: ALL CHECKS PASSED

@@ -1,0 +1,72 @@
+=== ML-KEM-512 (pq-crystals/kyber reference) ===
+implementation: pq-crystals/kyber reference (KYBER_K=2)
+parameter_set: ML-KEM-512
+commit: 3edd5af5991927164edd4aacebfcbee00b8064e7
+iterations: keypair=1000 encaps=1000 decaps=1000
+sizes_bytes: public_key=800 secret_key=1632 ciphertext=768 shared_secret=32
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                        1000       53.250       56.779       54.386       69.605      170.256
+encaps                         1000       60.711       64.828       61.182       79.790      289.524
+decaps                         1000       80.591       91.119       81.162      115.403     1649.035
+status: PASS
+=== ML-KEM-768 (pq-crystals/kyber reference) ===
+implementation: pq-crystals/kyber reference (KYBER_K=3)
+parameter_set: ML-KEM-768
+commit: 3edd5af5991927164edd4aacebfcbee00b8064e7
+iterations: keypair=1000 encaps=1000 decaps=1000
+sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088 shared_secret=32
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                        1000       88.372       93.715       90.055      102.093      568.673
+encaps                         1000       96.826      101.361       97.617      111.237      396.325
+decaps                         1000      123.014      130.542      124.838      148.603      389.384
+status: PASS
+=== ML-KEM-1024 (pq-crystals/kyber reference) ===
+implementation: pq-crystals/kyber reference (KYBER_K=4)
+parameter_set: ML-KEM-1024
+commit: 3edd5af5991927164edd4aacebfcbee00b8064e7
+iterations: keypair=1000 encaps=1000 decaps=1000
+sizes_bytes: public_key=1568 secret_key=3168 ciphertext=1568 shared_secret=32
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                        1000      138.208      146.492      140.335      162.494      390.085
+encaps                         1000      137.286      145.126      138.378      159.309     1167.242
+decaps                         1000      172.108      180.406      173.410      205.989      377.136
+status: PASS
+=== ML-DSA-44 (pq-crystals/dilithium reference) ===
+implementation: pq-crystals/dilithium reference (DILITHIUM_MODE=2)
+parameter_set: ML-DSA-44
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+iterations: keypair=500 sign=500 verify=1000 message_len=64
+sizes_bytes: public_key=1312 secret_key=2560 signature=2420
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500      121.452      128.890      124.853      143.225      280.120
+sign                            500      233.550      577.636      453.426     1288.904     2397.728
+verify                         1000      133.019      159.660      134.552      226.410     1771.018
+status: PASS
+=== ML-DSA-65 (pq-crystals/dilithium reference) ===
+implementation: pq-crystals/dilithium reference (DILITHIUM_MODE=3)
+parameter_set: ML-DSA-65
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+iterations: keypair=500 sign=500 verify=1000 message_len=64
+sizes_bytes: public_key=1952 secret_key=4032 signature=3309
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500      231.027      240.888      235.458      255.954      383.876
+sign                            500      355.304      981.001      778.328     2472.481     4664.190
+verify                         1000      214.481      227.473      216.926      262.284      615.403
+status: PASS
+=== ML-DSA-87 (pq-crystals/dilithium reference) ===
+implementation: pq-crystals/dilithium reference (DILITHIUM_MODE=5)
+parameter_set: ML-DSA-87
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+iterations: keypair=500 sign=500 verify=1000 message_len=64
+sizes_bytes: public_key=2592 secret_key=4896 signature=4627
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500      335.193      357.449      348.508      392.389     1980.993
+sign                            500      535.524     1284.997     1061.162     2842.105     7177.151
+verify                         1000      348.183      378.074      356.906      428.784     2437.237
+status: PASS

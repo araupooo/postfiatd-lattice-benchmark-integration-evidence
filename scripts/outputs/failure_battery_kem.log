@@ -1,0 +1,46 @@
+implementation: pq-crystals/kyber reference (KYBER_K=3)
+parameter_set: ML-KEM-768
+commit: 3edd5af5991927164edd4aacebfcbee00b8064e7
+determinism: keypair_derand coins 0x00..0x3f, enc_derand coins 0x00..0x1f (fixed, documented)
+sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088 shared_secret=32
+PASS: keypair_derand returns 0
+PASS: enc_derand returns 0
+PASS: decaps returns 0 on valid ciphertext
+PASS: round-trip shared secrets match
+sha256(public_key) = 0b7934c83125c788995e2ba6bd761e33046b3e40571be53e023309a29f398cc9
+sha256(secret_key) = dac268bde6a8dd238e9887117d6b664e7a7a9350ad6b7c08a948e504809572a5
+sha256(ciphertext) = 39826fe40dc54a3fef68b7c228ed8fb22931012b6fa3bd3e7f204d54db0ac1e1
+sha256(shared_secret) = 0118707cb4fee1ea9004263262448f62d25696336983f298091637c25f1a12dd
+PASS: bit-flip ct bit 0: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 0: shared secret differs
+PASS: bit-flip ct bit 1: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 1: shared secret differs
+PASS: bit-flip ct bit 7: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 7: shared secret differs
+PASS: bit-flip ct bit 8: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 8: shared secret differs
+PASS: bit-flip ct bit 100: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 100: shared secret differs
+PASS: bit-flip ct bit 500: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 500: shared secret differs
+PASS: bit-flip ct bit 4000: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 4000: shared secret differs
+PASS: bit-flip ct bit 8703: decaps rc==0 (implicit rejection)
+PASS: bit-flip ct bit 8703: shared secret differs
+sha256(all-zero ciphertext) = 0e40a09dd6c3d8b503c0095444488c25f0fa19356ddd9b77a16219cb1cec69e6
+PASS: all-zero ct: decaps rc==0 (implicit rejection)
+PASS: all-zero ct: shared secret differs
+sha256(all-0xFF ciphertext) = 769b7cd9026948adacd8471bc117a9a1ebb2cd7ed9c4fbfdfcd71a61c604ff48
+PASS: all-0xFF ct: decaps rc==0 (implicit rejection)
+PASS: all-0xFF ct: shared secret differs
+OBSERVED: encaps with all-zero public key returns rc=0 (no key validation at this API layer)
+PASS: encaps with all-zero pk: decaps under real sk gives different shared secret
+PASS: decaps with all-zero secret key: rc==0 (implicit rejection)
+PASS: decaps with all-zero secret key: shared secret differs
+PASS: length check: truncated ciphertext (1087 B) refused
+PASS: length check: oversized ciphertext (1089 B) refused
+PASS: length check: wrong decapsulation-key length refused
+PASS: length check: correct lengths proceed, secret matches
+SCOPE: length validation is tested above at the wrapper layer; the FIPS 203 section 7.2 modulus check and section 7.3 hash check are specified but not implemented here.
+summary: 31 PASS, 0 FAIL
+status: PASS

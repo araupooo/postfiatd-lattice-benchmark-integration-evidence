@@ -1,0 +1,34 @@
+implementation: pq-crystals/dilithium reference (DILITHIUM_MODE=3)
+parameter_set: ML-DSA-65
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+determinism: det_randombytes.c fixed-seed SHA-256 counter DRBG (test-only); message is 64 bytes of 0xA5
+sizes_bytes: public_key=1952 secret_key=4032 signature=3309
+PASS: keypair returns 0
+PASS: sign returns 0
+PASS: signature length equals CRYPTO_BYTES
+PASS: verify returns 0 on valid signature
+sha256(public_key) = 70dbdc4523bf7017d87ef878dc089c9edd7ee3ab906bc9b4d0757b69aecc537f
+sha256(secret_key) = 338b25868a4ec9bb235836d856a94584abf40628ab9733fba3e48438f88ffc16
+sha256(message) = bb626e5577021df95ea17eb6339e75904855b80087e40660931c4a89b302f74a
+sha256(signature) = 5b908260163641bcc3131f32a0f78b346a9250ce01c51c322637c995bf2904d0
+PASS: bit-flip sig byte 0: verify rejects (rc!=0)
+PASS: bit-flip sig byte 100: verify rejects (rc!=0)
+PASS: bit-flip sig byte 1000: verify rejects (rc!=0)
+PASS: bit-flip sig byte 3308: verify rejects (rc!=0)
+PASS: all-zero signature: verify rejects
+PASS: truncated signature (siglen-1): verify rejects
+PASS: truncated signature (siglen-100): verify rejects
+PASS: empty signature (siglen 0): verify rejects
+PASS: oversized signature length (siglen+100): verify rejects
+PASS: wrong message (1 bit flipped): verify rejects
+PASS: all-zero public key: verify rejects
+PASS: sign empty message returns 0
+PASS: verify empty-message signature returns 0
+PASS: empty-message signature vs non-empty message: verify rejects
+PASS: re-sign original message returns 0
+PASS: sign with 256-byte context: refused (rc!=0)
+PASS: sign with context A returns 0
+PASS: verify with matching context A returns 0
+PASS: verify with different context B rejects
+summary: 23 PASS, 0 FAIL
+status: PASS

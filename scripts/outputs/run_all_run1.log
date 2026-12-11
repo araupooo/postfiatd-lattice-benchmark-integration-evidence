@@ -1,0 +1,83 @@
+run_all: run_id 20261211T174641Z-21694 started 2026-12-11T17:46:41Z
+run_all: checking pinned vendor commits
+run_all: building harnesses (clean rebuild)
+failure_battery_sig.c: In function 'main':
+failure_battery_sig.c:71:12: warning: unused variable 'i' [-Wunused-variable]
+   71 |     size_t i;
+      |            ^
+In file included from ct_spotcheck_kem.c:37:
+bench_common.h:63:1: warning: 'bench_print_table_header' defined but not used [-Wunused-function]
+   63 | bench_print_table_header(void)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+bench_common.h:37:1: warning: 'bench_print_row' defined but not used [-Wunused-function]
+   37 | bench_print_row(const char *op, uint64_t *samples, size_t n)
+      | ^~~~~~~~~~~~~~~
+In file included from ct_spotcheck_sig.c:36:
+bench_common.h:63:1: warning: 'bench_print_table_header' defined but not used [-Wunused-function]
+   63 | bench_print_table_header(void)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+bench_common.h:37:1: warning: 'bench_print_row' defined but not used [-Wunused-function]
+   37 | bench_print_row(const char *op, uint64_t *samples, size_t n)
+      | ^~~~~~~~~~~~~~~
+[  1%] Built target xkcp_low_keccakp_1600times4_serial
+[  1%] Built target xkcp_low_keccakp_1600_plain64
+[  6%] Built target common
+[  7%] Built target xkcp_low_keccakp_1600_avx2
+[ 16%] Built target ml_dsa_87_x86_64
+[ 16%] Built target xkcp_low_keccakp_1600times4_avx2
+[ 17%] Built target sha3_avx512vl_low
+[ 20%] Built target ml_kem_512_ref
+[ 22%] Built target ml_kem_768_ref
+[ 32%] Built target ml_kem_512_x86_64
+[ 42%] Built target ml_kem_768_x86_64
+[ 45%] Built target ml_kem_1024_ref
+[ 48%] Built target ml_dsa_44_ref
+[ 57%] Built target ml_kem_1024_x86_64
+[ 60%] Built target ml_dsa_65_ref
+[ 68%] Built target ml_dsa_44_x86_64
+[ 70%] Built target ml_dsa_87_ref
+[ 79%] Built target ml_dsa_65_x86_64
+[ 84%] Built target internal
+[ 84%] Built target oqs-internal
+[ 85%] Built target oqs
+[ 85%] Built target test_hash
+[ 86%] Built target test_sha3
+[ 87%] Built target test_aes
+[ 88%] Built target speed_common
+[ 89%] Built target kat_kem
+[ 90%] Built target test_kem
+[ 90%] Built target example_kem
+[ 91%] Built target test_kem_mem
+[ 93%] Built target speed_kem
+[ 93%] Built target example_sig_stfl
+[ 93%] Built target example_sig
+[ 94%] Built target kat_sig
+[ 94%] Built target test_sig_mem
+[ 95%] Built target kat_sig_stfl
+[ 96%] Built target test_sig
+[ 96%] Built target speed_sig
+[ 97%] Built target test_sig_stfl
+[ 98%] Built target speed_sig_stfl
+[ 98%] Built target vectors_sig
+[ 99%] Built target dump_alg_info
+[100%] Built target vectors_kem
+In file included from x25519_timing.c:22:
+bench_common.h:63:1: warning: 'bench_print_table_header' defined but not used [-Wunused-function]
+   63 | bench_print_table_header(void)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+run_all: reference benchmarks (ML-KEM)
+run_all: liboqs benchmarks + hybrids
+run_all: NIST-style KAT checks
+run_all: failure batteries
+run_all: constant-time spot checks
+run_all: standalone X25519 timing (hybrid classical component)
+run_all: verifying deterministic digests against checked-in SHA256SUMS
+kat_check.log: OK
+failure_battery_kem.log: OK
+failure_battery_sig.log: OK
+failure_battery_hybrid.log: OK
+run_all: digests OK
+run_all: structural checks
+run_all: negative digest test (tampered output must fail)
+run_all: negative digest test OK (tampered log rejected)
+run_all: ALL HARNESSES PASSED
